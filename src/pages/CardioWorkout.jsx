@@ -6,7 +6,6 @@ import { useNavigate } from "react-router-dom";
 const CardioWorkout = () => {
   const navigate = useNavigate();
 
-  // Scroll to top when this page loads
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);

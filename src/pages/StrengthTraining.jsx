@@ -12,7 +12,7 @@ const StrengthTraining = () => {
 
   const handleContactClick = (e) => {
     e.preventDefault();
-    navigate("/", { state: { scrollTo: "contact" } });
+    navigate("/", { state: { scrollTo: "contact" } }); 
   };
 
   return (

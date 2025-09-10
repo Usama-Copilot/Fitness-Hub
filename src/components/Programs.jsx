@@ -19,7 +19,6 @@ const Programs = () => {
     else if (title === "Yoga & Flexibility") {
       navigate("/yoga-workout");
     }
-    // You can add more else if blocks for other programs if needed
   };
 
   return (

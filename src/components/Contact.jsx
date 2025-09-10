@@ -1,12 +1,12 @@
 import React, { useState, useRef } from "react";
 
 const Contact = () => {
-  const [plan, setPlan] = useState(""); // Default is empty string for "Select your plan"
+  const [plan, setPlan] = useState("");
   const formRef = useRef(null);
 
   return (
-    <section id="contact" className="py-20 bg-gray-200">
-      <div className="container mx-auto px-6 max-w-lg bg-white rounded-lg shadow-lg py-10">
+    <section id="contact" className="py-20 bg-gray-000">
+      <div className="container mx-auto px-6 max-w-lg bg-gray-100 rounded-lg shadow-lg py-10">
         <h2 className="text-3xl font-bold mb-6 text-center text-red-600">
           Contact Us
         </h2>
