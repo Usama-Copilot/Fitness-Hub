@@ -16,7 +16,8 @@ const Checkout = () => {
     const stripe = await stripePromise;
     // Use environment variable for backend URL, fallback to localhost for dev
     const backendUrl = process.env.REACT_APP_BACKEND_URL || "https://fitness-hub-u6in.vercel.app/";
-  const response = await fetch(`${backendUrl}/api/create-checkout-session`, {
+  const apiUrl = `${backendUrl.replace(/\/$/, '')}/api/create-checkout-session`;
+  const response = await fetch(apiUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ plan }),
