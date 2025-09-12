@@ -8,6 +8,7 @@ import Trainers from "./components/Trainers";
 import Pricing from "./components/Pricing";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+
 import StrengthTraining from "./pages/StrengthTraining";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import CardioWorkout from "./pages/CardioWorkout";
@@ -15,6 +16,7 @@ import YogaWorkout from "./pages/YogaWorkout";
 import JohnDoe from "./pages/JohnDoe"; 
 import EmilySmith from "./pages/EmilySmith";
 import MichaelLee from "./pages/MichaelLee";
+import Checkout from "./pages/Checkout";
 
 const Home = () => {
   const location = useLocation();
@@ -53,6 +55,7 @@ const App = () => {
         <Route path="/trainer/john-doe" element={<JohnDoe />} />
         <Route path="/trainer/emily-smith" element={<EmilySmith />} />
         <Route path="/trainer/michael-lee" element={<MichaelLee />} />
+        <Route path="/checkout" element={<Checkout />} />
       </Routes>
     </BrowserRouter>
   );

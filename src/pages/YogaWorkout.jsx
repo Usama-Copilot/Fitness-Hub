@@ -13,7 +13,7 @@ const YogaWorkout = () => {
 
   const handleContactClick = (e) => {
     e.preventDefault();
-    navigate("/", { state: { scrollTo: "contact" } });
+    navigate("/", { state: { scrollTo: "pricing" } });
   };
 
   return (

@@ -5,7 +5,7 @@ const Hero = () => {
     <section
       id="home"
       className="h-screen flex items-center justify-center bg-cover bg-center"
-      style={{ backgroundImage: "url('https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=1470&q=80')" }}
+      style={{ backgroundImage: "url('https://images.unsplash.com/photo-1558611848-73f7eb4001a1')" }}
     >
       <div className="bg-black/60 p-10 rounded-xl text-center">
         <h2 className="text-5xl font-bold text-white mb-4">Push Your Limits</h2>

@@ -1,11 +1,19 @@
+
 import React from "react";
+import { useNavigate } from "react-router-dom";
+
 
 const Pricing = () => {
+  const navigate = useNavigate();
   const plans = [
     { name: "Basic", price: "$29/mo", features: ["Gym Access", "1 Trainer Session"] },
     { name: "Standard", price: "$49/mo", features: ["Gym Access", "3 Trainer Sessions", "Group Classes"] },
     { name: "Premium", price: "$79/mo", features: ["All Access", "Personal Trainer", "Diet Plan"] },
   ];
+
+  const handleGetStarted = (plan) => {
+    navigate("/checkout", { state: { plan } });
+  };
 
   return (
     <section id="pricing" className="py-20 bg-gray-100">
@@ -19,9 +27,12 @@ const Pricing = () => {
               <ul className="space-y-2 mb-6 text-gray-600">
                 {p.features.map((f, j) => <li key={j}>✔ {f}</li>)}
               </ul>
-              <a href="#contact" className="bg-red-500 hover:bg-red-600 text-white py-2 px-6 rounded-lg"> 
+              <button
+                onClick={() => handleGetStarted(p)}
+                className="bg-red-500 hover:bg-red-600 text-white py-2 px-6 rounded-lg"
+              >
                 Get Started
-              </a>
+              </button>
             </div>
           ))}
         </div>

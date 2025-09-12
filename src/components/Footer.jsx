@@ -1,6 +1,14 @@
-import React from "react";
 
-const Footer = () => {
+const Footer = ({ compact = false }) => {
+  if (compact) {
+    return (
+      <footer className="bg-slate-600 text-gray-400 py-3 px-4 md:px-0">
+        <div className="container mx-auto flex flex-col items-center justify-center">
+          <p className="text-sm font-semibold text-gray-300">© {new Date().getFullYear()} Fitness Hub. All Rights Reserved.</p>
+        </div>
+      </footer>
+    );
+  }
   return (
     <footer className="bg-slate-600 text-gray-400 pt-12 pb-8 px-4 md:px-0">
       <div className="container mx-auto flex flex-col md:flex-row md:justify-between md:items-center gap-10">
