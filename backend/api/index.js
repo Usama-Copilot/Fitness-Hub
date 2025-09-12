@@ -5,12 +5,20 @@ const app = express();
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const cors = require('cors');
 
+
 const allowedOrigins = [
-  'https://fitness-hub-flame.vercel.app', // your frontend URL
-  'http://localhost:3000' // for local dev
+  'https://fitness-hub-flame.vercel.app',
+  'http://localhost:3000'
 ];
 
 app.use(cors({
+  origin: allowedOrigins,
+  methods: ['GET', 'POST', 'OPTIONS'],
+  credentials: true
+}));
+
+// Explicitly handle OPTIONS requests for CORS preflight
+app.options('*', cors({
   origin: allowedOrigins,
   methods: ['GET', 'POST', 'OPTIONS'],
   credentials: true
