@@ -21,11 +21,8 @@ const Checkout = () => {
       body: JSON.stringify({ plan }),
     });
     const session = await response.json();
-    // Redirect to Stripe Checkout
-    const result = await stripe.redirectToCheckout({ sessionId: session.id });
-    if (result.error) {
-      alert(result.error.message);
-    }
+  // Redirect to Stripe Checkout (no await for mobile compatibility)
+  stripe.redirectToCheckout({ sessionId: session.id });
   };
 
 
