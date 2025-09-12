@@ -14,15 +14,16 @@ const Checkout = () => {
 
   const handleCheckout = async () => {
     const stripe = await stripePromise;
-    // Call your backend to create a Checkout Session
-  const response = await fetch("http://localhost:4242/create-checkout-session", {
+    // Use environment variable for backend URL, fallback to localhost for dev
+    const backendUrl = process.env.REACT_APP_BACKEND_URL || "https://fitness-hub-u6in.vercel.app/";
+    const response = await fetch(`${backendUrl}/create-checkout-session`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ plan }),
     });
     const session = await response.json();
-  // Redirect to Stripe Checkout (no await for mobile compatibility)
-  stripe.redirectToCheckout({ sessionId: session.id });
+    // Redirect to Stripe Checkout (no await for mobile compatibility)
+    stripe.redirectToCheckout({ sessionId: session.id });
   };
 
 
